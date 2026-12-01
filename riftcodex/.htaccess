@@ -1,0 +1,109 @@
+# El proveedor de hosting configura el manejador de PHP. No se fuerza aqui
+# para mantener compatibilidad con PHP-FPM, LiteSpeed y Apache compartido.
+
+Options -Indexes
+
+# Mantener las rutas anteriores, incluidas las solicitudes POST.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^login\.php$ iniciarSesion.php [L]
+    RewriteRule ^logout\.php$ cerrarSesion.php [L]
+    RewriteRule ^procesar_login\.php$ procesar_inicio_sesion.php [L]
+    RewriteRule ^matchup\.php$ enfrentamientos.php [L]
+    RewriteRule ^matchup_builds\.php$ configuracionesEnfrentamiento.php [L]
+    RewriteRule ^matchup_recomendaciones\.php$ recomendacionesEnfrentamiento.php [L]
+    RewriteRule ^wildrift_stats\.php$ estadisticasWildRift.php [L]
+    RewriteRule ^gestionarBuilds\.php$ gestionarConfiguraciones.php [L]
+    RewriteRule ^guardarBuild\.php$ guardarConfiguracion.php [L]
+    RewriteRule ^eliminarBuild\.php$ eliminarConfiguracion.php [L]
+    RewriteRule ^guardarCountdownConfig\.php$ guardarConfigCuentaRegresiva.php [L]
+</IfModule>
+
+# Archivos internos que nunca deben ser descargables desde la web.
+<FilesMatch "^(?:config\.(?:local|production)\.php|config\.production\.example\.php|php\.ini|error_log\.txt|.*\.(?:sql|log))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Herramientas de desarrollo desactivadas en el sitio publico.
+<FilesMatch "^(?:depuracion|diagnostico|prueba_sesiones|depurar_inicio_sesion)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Configurar sesiones para funcionar correctamente en hosting compartido
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 9M
+    php_value session.gc_maxlifetime 3600
+    php_value session.cookie_lifetime 0
+    php_value session.use_strict_mode 1
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 0
+    php_value session.cookie_samesite "Lax"
+    php_flag session.auto_start off
+</IfModule>
+
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 9M
+    php_value session.gc_maxlifetime 3600
+    php_value session.cookie_lifetime 0
+    php_value session.use_strict_mode 1
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 0
+    php_value session.cookie_samesite "Lax"
+    php_flag session.auto_start off
+</IfModule>
+
+# Prevenir problemas de cache
+<ifModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/json "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType audio/mpeg "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 year"
+</ifModule>
+
+# Comprimir recursos de texto antes de transferirlos.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css
+    AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(?:css|js|json|png|jpe?g|webp|avif|svg|mp3|mp4)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.php$">
+        Header set Cache-Control "private, no-store, no-cache, must-revalidate"
+        Header set Pragma "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Seguridad
+<FilesMatch "\.php$">
+    <IFModule mod_headers.c>
+        Header always set X-Frame-Options "SAMEORIGIN"
+        Header always set X-Content-Type-Options "nosniff"
+    </IFModule>
+</FilesMatch>

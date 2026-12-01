@@ -1,0 +1,70 @@
+.migration-page { width: min(100%, 1180px); margin: 40px auto 0; display: grid; gap: 18px; }
+.migration-page [hidden] { display: none !important; }
+.migration-page .champions-page-head { margin: 0; }
+.migration-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.migration-stats > div { padding: 18px 22px; border: 1px solid var(--panel-border); border-radius: 14px; background: rgba(30, 41, 59, 0.7); }
+.migration-stats span { display: block; color: var(--text-muted); font-size: 12px; }
+.migration-stats strong { display: block; margin-top: 6px; color: var(--accent-soft); font-size: 30px; }
+.migration-workspace { padding: 24px; border: 1px solid var(--accent-border); border-radius: 16px; background: rgba(17, 24, 39, 0.85); min-width: 0; }
+.migration-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.migration-workspace h2 { margin: 0 0 8px; font-size: 21px; }
+.migration-workspace p { line-height: 1.5; }
+.migration-toolbar p, .migration-history > p { margin: 0; color: var(--text-muted); font-size: 13px; }
+.migration-toolbar form { flex-shrink: 0; }
+.migration-page form { margin: 0; }
+.migration-page button { font: inherit; cursor: pointer; }
+.migration-page button:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+.migration-page button:focus-visible, .migration-page summary:focus-visible, .migration-page input:focus-visible, .migration-page select:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+.migration-feedback { margin: 18px 0; padding: 12px 14px; border-left: 3px solid #34d399; border-radius: 6px; background: rgba(52, 211, 153, 0.07); color: #a7f3d0; overflow-wrap: anywhere; }
+.migration-feedback.is-error { border-color: #f87171; background: rgba(248, 113, 113, 0.08); color: #fecaca; }
+.migration-note { padding: 14px 18px; margin: 0; color: var(--accent-soft); background: rgba(200, 155, 60, 0.1); border-radius: 10px; line-height: 1.5; }
+.migration-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0; }
+.migration-filters input, .migration-filters select { min-width: 0; padding: 11px 12px; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--text-primary); background: var(--surface-deep); font: inherit; font-size: 13px; }
+.migration-filters input { flex: 1; min-width: 200px; }
+.migration-filters span { font-size: 12px; color: var(--text-muted); }
+.migration-list { display: grid; gap: 12px; }
+.migration-card { min-width: 0; padding: 20px; border: 1px solid var(--panel-border); border-radius: 12px; background: rgba(30, 41, 59, 0.52); }
+.migration-card[data-state="pending"] { border-left: 3px solid var(--accent); }
+.migration-card[data-state="failed"], .migration-card[data-state="missing"] { border-left: 3px solid #f87171; }
+.migration-card-heading { display: flex; align-items: flex-start; gap: 12px; }
+.migration-number { display: inline-grid; place-items: center; flex: 0 0 42px; min-height: 42px; border-radius: 10px; color: var(--accent-soft); background: rgba(200, 155, 60, 0.12); font-weight: 800; }
+.migration-card-title { flex: 1; min-width: 0; }
+.migration-card-title h3 { margin: 0 0 5px; color: var(--text-primary); font-size: 17px; }
+.migration-card code { font-size: 11px; color: var(--text-muted); overflow-wrap: anywhere; }
+.migration-state { flex-shrink: 0; padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; color: var(--accent-soft); background: rgba(200, 155, 60, 0.12); }
+[data-state="applied"] .migration-state { color: #6ee7b7; background: rgba(52, 211, 153, 0.12); }
+[data-state="failed"] .migration-state, [data-state="missing"] .migration-state { color: #fca5a5; background: rgba(248, 113, 113, 0.12); }
+.migration-description { margin: 12px 0; color: var(--text-secondary); font-size: 13px; }
+.migration-card-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--text-muted); font-size: 11px; }
+.migration-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.migration-card-actions button { padding: 8px 12px; border: 1px solid var(--accent-border); border-radius: 7px; color: var(--accent-soft); background: rgba(200, 155, 60, 0.08); font-size: 12px; font-weight: 700; }
+.migration-card-actions [data-repeat-migration] { color: var(--text-secondary); border-color: var(--panel-border); background: rgba(148, 163, 184, 0.08); }
+.migration-sql { margin-top: 14px; }
+.migration-sql summary { width: fit-content; padding: 4px 0; color: var(--text-muted); cursor: pointer; font-size: 12px; }
+.migration-sql pre { max-height: 300px; overflow: auto; padding: 16px; margin: 10px 0 0; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--surface-strong); white-space: pre; }
+.migration-sql pre code { color: var(--text-secondary); line-height: 1.6; }
+.migration-row-error { margin: 14px 0 0; padding: 10px; border-radius: 6px; background: rgba(248, 113, 113, 0.1); color: #fecaca; font-size: 12px; overflow-wrap: anywhere; }
+.migration-progress { margin-top: 18px; }
+.migration-progress label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.migration-progress progress { width: 100%; height: 9px; accent-color: #34d399; }
+.migration-empty { color: var(--text-muted); font-size: 13px; text-align: center; padding: 18px 0; }
+.migration-history-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--panel-border); font-size: 11px; color: var(--text-muted); }
+.migration-history-row code { overflow-wrap: anywhere; }
+.migration-history-row strong { color: #6ee7b7; }
+.migration-history-row .is-error { color: #fca5a5; }
+@media (max-width: 700px) {
+    .migration-page { margin-top: 24px; }
+    .migration-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .migration-stats > div { padding: 14px; }
+    .migration-workspace { padding: 16px; }
+    .migration-toolbar { align-items: stretch; flex-direction: column; gap: 14px; }
+    .migration-toolbar button { width: 100%; }
+    .migration-card { padding: 14px; }
+    .migration-card-heading { flex-wrap: wrap; gap: 10px; }
+    .migration-card-title { min-width: calc(100% - 56px); }
+    .migration-state { margin-left: 52px; }
+    .migration-filters input { flex-basis: 100%; }
+    .migration-filters select { flex: 1; }
+    .migration-history-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+    .migration-history-row code { grid-column: 1 / -1; }
+}

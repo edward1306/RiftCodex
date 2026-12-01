@@ -1,0 +1,2 @@
+ALTER TABLE items
+    ADD COLUMN categoria VARCHAR(24) NULL DEFAULT NULL AFTER imagen;

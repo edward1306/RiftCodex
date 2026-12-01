@@ -1,0 +1,14 @@
+# Credenciales privadas
+config.local.php
+config.production.php
+
+# Registros y archivos temporales
+*.log
+error_log.txt
+storage/
+
+# Archivos del sistema/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

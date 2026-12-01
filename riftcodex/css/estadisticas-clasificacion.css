@@ -1,0 +1,77 @@
+.meta-toolbar #metaFilterStatus { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.tier-stats-toolbar { width: min(100%, 1180px); margin: 16px auto 0; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--accent-border); border-radius: 12px; background: rgba(17, 24, 39, .8); }
+.tier-stats-toolbar > div { flex: 1; min-width: 190px; }
+.tier-stats-toolbar strong { color: var(--accent-soft); font-size: 13px; }
+.tier-stats-toolbar p { margin: 4px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+.tier-stats-toolbar p.is-warning { color: #fde68a; }
+.tier-stats-toolbar label { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 12px; font-weight: 700; }
+.tier-stats-toolbar select { min-height: 40px; min-width: 145px; padding: 8px 10px; border: 1px solid var(--accent-border); border-radius: 8px; background: var(--surface-deep); color: var(--text-primary); font: inherit; }
+.tier-stats-toolbar select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.meta-page .tier-grid.tier-public-grid { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 9px; }
+.meta-page .tier-grid.tier-admin-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.meta-page .tier-public-champion { display: flex; flex-direction: column; padding: 0; gap: 0; overflow: hidden; border: 1px solid var(--panel-border); border-radius: 11px; background: rgba(30, 41, 59, .6); }
+.meta-page .tier-public-champion:hover { border-color: var(--accent-border-strong); }
+.meta-page .tier-public-champion > span { font-size: 13px; }
+.tier-card-visual { position: relative; isolation: isolate; display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; column-gap: 8px; width: 100%; min-width: 0; min-height: 105px; padding: 9px 8px; overflow: hidden; background: #111827; text-align: center; }
+.tier-card-visual::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(4, 8, 16, .28), rgba(4, 8, 16, .42) 32%, rgba(4, 8, 16, .76)), linear-gradient(180deg, rgba(4, 8, 16, .1), rgba(4, 8, 16, .3)); pointer-events: none; }
+.meta-page .tier-public-champion .tier-card-cover, .meta-page .tier-card-admin .tier-card-cover { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; border-radius: 0; object-fit: cover; object-position: center 30%; background: #111827; box-shadow: none; transform: none; pointer-events: none; }
+.meta-page .tier-public-champion:hover .tier-card-cover, .meta-page .tier-public-champion:focus-visible .tier-card-cover, .meta-page .tier-card-admin:hover .tier-card-cover { border: 0; box-shadow: none; transform: none; }
+.tier-card-visual > :not(.tier-card-cover) { position: relative; z-index: 2; }
+.tier-card-identity { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 100%; min-width: 0; text-align: center; }
+.meta-page .tier-public-champion .tier-card-portrait { width: 42px; height: 42px; margin: 0; flex: none; border: 2px solid rgba(251, 191, 36, .8); border-radius: 50%; box-shadow: 0 2px 9px rgba(0, 0, 0, .7); }
+.meta-page .tier-public-champion .tier-card-name, .meta-page .tier-card-admin .tier-card-name { width: 100%; min-height: 0; overflow: visible; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; text-shadow: 0 1px 4px #000; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+.meta-page .tier-card-admin .tier-card-visual { display: block; min-height: 82px; border-radius: 8px; }
+.meta-page .tier-card-admin .tier-card-link { width: 100%; }
+.meta-page .tier-card-admin .tier-card-link .tier-card-identity { display: flex; }
+.meta-page .tier-card-admin .tier-card-link .tier-card-name { overflow: visible; text-overflow: clip; white-space: normal; }
+.meta-page .tier-card-admin .tier-card-portrait { border-color: rgba(251, 191, 36, .8); box-shadow: 0 2px 9px rgba(0, 0, 0, .7); }
+.tier-card-stats { width: 100%; min-width: 0; display: grid; gap: 5px; padding-top: 8px; border-top: 1px solid var(--panel-border); }
+.meta-page .tier-public-champion .tier-card-stats { flex: 1; padding: 7px 8px 8px; border-top: 0; text-align: left; }
+.tier-card-stats .tier-card-stats-context { width: 100%; min-height: 0; color: var(--text-muted); font-size: 10px; font-weight: 700; line-height: 1.3; text-align: left; white-space: normal; }
+.tier-card-stats-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.tier-card-stats-values > span { display: grid; align-content: center; gap: 3px; min-width: 0; padding: 6px 2px; border-radius: 7px; background: rgba(8, 12, 22, .48); text-align: center; }
+.tier-card-stats-values small { color: var(--text-muted); font-size: 9px; font-weight: 700; white-space: nowrap; }
+.tier-card-stats-values strong { color: var(--text-primary); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tier-card-stats-values [data-tier-stat="win_rate"] { color: #6ee7b7; }
+.tier-card-stats .tier-card-stats-note { width: 100%; min-height: 12px; color: var(--text-muted); font-size: 10px; text-align: left; white-space: normal; }
+.tier-card-stats .tier-card-stats-note.is-fallback { color: #fde68a; font-weight: 700; }
+.meta-page .tier-public-champion .tier-card-stats span, .meta-page .tier-card-admin .tier-card-stats span { overflow: visible; min-height: 0; text-overflow: clip; }
+.meta-page .tier-card-admin .tier-card-stats span { font-size: 10px; font-weight: 700; }
+.meta-page .tier-card-admin .tier-card-stats-values strong { font-size: 12px; }
+.tier-role-badge { display: inline-block; width: auto !important; min-height: 0 !important; padding: 3px 8px; border: 1px solid var(--accent-border); border-radius: 999px; color: var(--accent-soft) !important; background: rgba(200, 155, 60, .1); font-size: 10px !important; font-weight: 800; }
+.tier-card-visual .tier-role-badge { width: auto !important; max-width: 100%; margin: 0; padding: 3px 7px; color: #ffe3a0 !important; background: rgba(7, 11, 20, .74); text-shadow: 0 1px 3px #000; white-space: normal; overflow-wrap: anywhere; }
+.tier-drag-feedback { width: min(100%, 1180px); margin: 10px auto; color: var(--text-muted); font-size: 12px; }
+.tier-drag-handle { display: block; width: 100%; min-height: 30px; margin-bottom: 7px; border: 1px dashed var(--accent-border); border-radius: 7px; background: rgba(200, 155, 60, .08); color: var(--accent-soft); font-size: 11px; font-weight: 800; cursor: grab; }
+.tier-drag-handle:active { cursor: grabbing; }
+.tier-drag-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tier-card-admin.is-tier-drag-source { opacity: .4; }
+.tier-drag-ghost { position: fixed; z-index: 3000; max-height: 260px; overflow: hidden; pointer-events: none; opacity: .92; transform: rotate(2deg); box-shadow: 0 18px 40px rgba(0, 0, 0, .5); }
+.meta-tier-stack .tier.is-tier-drop-target { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent), 0 0 20px rgba(200, 155, 60, .2); }
+.meta-tier-stack .tier-grid { min-height: 28px; }
+.tier-card-remove { margin: 0; }
+.tier-card-remove .btn-eliminar { border: 0; cursor: pointer; }
+@media (max-width: 640px) {
+    .meta-page { grid-template-columns: minmax(0, 1fr); }
+    .meta-page > *, .meta-hero-panel > div, .meta-summary-grid, .meta-summary-card { min-width: 0; }
+    .meta-role-filter { max-width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tier-stats-toolbar { padding: 14px; }
+    .tier-stats-toolbar label { width: 100%; }
+    .tier-stats-toolbar select { flex: 1; min-width: 0; }
+    .meta-page .tier-grid.tier-public-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr)); }
+}
+@media (max-width: 420px) {
+    .meta-page .tier-grid.tier-public-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .meta-page .tier-public-champion .tier-card-visual { grid-template-columns: 36px minmax(0, 1fr); column-gap: 5px; min-height: 98px; padding: 7px 5px; }
+    .meta-page .tier-public-champion .tier-card-portrait { width: 36px; height: 36px; }
+    .meta-page .tier-public-champion .tier-card-name { font-size: 11px; }
+    .meta-page .tier-public-champion .tier-role-badge { padding: 2px 5px; font-size: 9px !important; }
+    .meta-page .tier-public-champion .tier-card-stats { padding: 5px; gap: 3px; }
+    .meta-page .tier-public-champion .tier-card-stats-context, .meta-page .tier-public-champion .tier-card-stats-note { font-size: 9px; overflow-wrap: anywhere; }
+    .meta-page .tier-public-champion .tier-card-stats-values { grid-template-columns: 1fr; gap: 2px; }
+    .meta-page .tier-public-champion .tier-card-stats-values > span { display: flex; align-items: center; justify-content: space-between; gap: 3px; min-height: 19px; padding: 2px 4px; }
+    .meta-page .tier-public-champion .tier-card-stats-values small { font-size: 9px; }
+    .meta-page .tier-public-champion .tier-card-stats-values strong { font-size: 10px; }
+}
+@media (min-width: 1201px) {
+    .tier-stats-toolbar { width: 100%; max-width: none; }
+}

@@ -1,0 +1,29 @@
+.champions-statistics-toolbar { width: min(100%, 1180px); margin: 0 auto 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid var(--accent-border); border-radius: 12px; background: rgba(17, 24, 39, .8); }
+.champions-statistics-toolbar > div { flex: 1; min-width: 200px; }
+.champions-statistics-toolbar strong { color: var(--accent-soft); font-size: 13px; }
+.champions-statistics-toolbar p { margin: 5px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.45; }
+.champions-statistics-toolbar[data-state="stale"] p { color: #fde68a; }
+.champions-statistics-toolbar[data-state="unavailable"] p { color: #fca5a5; }
+.champions-statistics-toolbar label { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 12px; font-weight: 700; }
+.champions-statistics-toolbar select { min-height: 40px; min-width: 150px; padding: 8px 10px; border: 1px solid var(--accent-border); border-radius: 8px; background: var(--surface-deep); color: var(--text-primary); font: inherit; }
+.champions-statistics-toolbar select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-campeon .champion-card-stats { display: grid; gap: 7px; min-width: 0; padding: 10px 0 0; border-top: 1px solid var(--panel-border); }
+.card-campeon .champion-card-stats-position { color: var(--text-muted); font-size: 10px; font-weight: 700; line-height: 1.3; }
+.card-campeon .champion-card-stats-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.card-campeon .champion-card-stats-values > span { display: grid; gap: 5px; min-width: 0; padding: 8px 3px; border-radius: 7px; background: rgba(8, 12, 22, .45); text-align: center; }
+.card-campeon .champion-card-stats-values > span > span { color: var(--text-muted); font-size: 9px; font-weight: 700; white-space: nowrap; }
+.card-campeon .champion-card-stats-values strong { color: var(--text-primary); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.card-campeon .champion-card-stats-values [data-card-stat="win_rate"] { color: #6ee7b7; }
+.card-campeon .champion-card-stats-note { min-height: 14px; color: var(--text-muted); font-size: 10px; line-height: 1.4; }
+.card-campeon .champion-card-stats-note.is-fallback { color: #fde68a; font-weight: 700; }
+.card-campeon .champion-card-role-icon.is-stats-role { border-color: var(--accent); background: rgba(200, 155, 60, .22); }
+.card-campeon .champion-card-cta { padding-top: 2px; }
+.grid-campeones[data-stats-loading="true"] .champion-card-stats-values { opacity: .55; }
+@media (max-width: 640px) {
+    .champions-statistics-toolbar { padding: 14px; }
+    .champions-statistics-toolbar label { width: 100%; }
+    .champions-statistics-toolbar select { flex: 1; min-width: 0; }
+}
+@media (min-width: 1201px) {
+    .champions-statistics-toolbar { width: 100%; max-width: none; }
+}
